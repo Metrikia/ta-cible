@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ton e-commerçant idéal, couche par couche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* DA Metrikia (palette Aube, univers sombre unique) : une question par écran, colonne centrée, barre de progression orange. */
+:root{
+  color-scheme:dark;
+  --bg:#0D0F14; --surface:#14161C; --surface-2:#191B22;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.12); --line-3:rgba(255,255,255,.16);
+  --fg:#F4F4F5; --fg-2:#A3A6AD; --fg-3:#71757D;
+  --accent:#FD4B03; --accent-2:#FF8A4C; --accent-3:#FFB48A;
+  --ok:#2E9AA6; --ok-2:#5FC3CF; --warn:#F59E0B;
+  --white:#FFFFFF; --ink:#0D0F14; --chip:rgba(255,255,255,.06);
+  --font:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;left:50%;top:-260px;width:760px;height:520px;margin-left:-380px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.32),rgba(255,138,76,.10) 45%,rgba(253,75,3,0) 70%);filter:blur(30px);pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(13,15,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:600 16px var(--font);letter-spacing:-.02em;flex:1;min-width:0}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent-2),var(--accent));flex:none}
+.count{font:500 13px var(--mono);color:var(--fg-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.adminbtn{font:500 13px var(--font);background:var(--chip);border:1px solid var(--line-3);color:var(--fg);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s var(--ease)}
+
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+h1,h2{margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.04}
+h2{font-size:clamp(25px,5vw,34px);line-height:1.12}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent-2) 55%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:17px;line-height:1.55;color:var(--fg-2);margin:0;max-width:56ch;text-wrap:pretty}
+
+.intro{display:grid;gap:18px;text-align:center;justify-items:center;padding-top:24px}
+.rules{display:grid;gap:10px;margin-top:30px;text-align:left}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:30px 1fr;gap:12px}
+.rule .n{font:500 13px var(--mono);color:var(--accent-2);padding-top:2px}
+.rule b{display:block;font-weight:600}
+.rule span{color:var(--fg-2);font-size:15px}
+.ex{background:var(--surface);border:1px solid rgba(255,138,76,.3);border-radius:18px;padding:16px 18px;background-image:radial-gradient(ellipse at 15% 0%,rgba(253,75,3,.18),transparent 60%);font-size:15px;display:grid;gap:6px}
+.ex s{color:var(--fg-3)}
+.meta{font:500 13px var(--mono);color:var(--fg-2)}
+
+.screen{display:grid;gap:14px;animation:in .3s var(--ease)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.need{font:500 12px var(--font);color:var(--accent-3);border:1px solid rgba(255,138,76,.35);border-radius:999px;padding:3px 10px}
+.lead{font-size:15px;color:var(--fg-3);margin:0}
+.hint{font-size:15px;color:var(--fg-2);margin:0;line-height:1.5}
+.field{margin-top:8px}
+input[type=text],input[type=number],textarea{width:100%;font:400 17px/1.5 var(--font);color:var(--fg);background:var(--surface);border:1px solid var(--line-3);border-radius:16px;padding:15px 16px;min-width:0;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--accent-2)}
+textarea{min-height:150px;resize:vertical}
+textarea.big{min-height:230px}
+input::placeholder,textarea::placeholder{color:var(--fg-3)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;font:500 16px/1.35 var(--font);color:var(--fg);background:var(--chip);border:1px solid var(--line-2);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--line-3);background:rgba(255,255,255,.09)}
+.opt .k{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--line-3);font:500 12px var(--mono);color:var(--fg-2)}
+.opt[aria-pressed="true"]{background:rgba(253,75,3,.14);border-color:var(--accent)}
+.opt[aria-pressed="true"] .k{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.multi-note{font-size:13px;color:var(--fg-3);margin:0}
+.other{margin-top:4px}
+
+.nav{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;cursor:pointer;font:600 15px var(--font);padding:14px 24px;transition:transform .15s var(--ease),opacity .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--white)}
+.btn-white{background:var(--white);color:var(--ink)}
+.btn-ghost{background:var(--chip);color:var(--fg);border:1px solid var(--line-3)}
+.btn-text{background:none;color:var(--fg-2);padding:14px 10px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.time{font:500 13px var(--mono);color:var(--fg-3)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 20px;display:grid;gap:12px;margin-top:18px}
+.panel h3{margin:0;font:600 19px var(--font);letter-spacing:-.02em}
+.misslist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.misslist button{font:500 15px var(--font);background:none;border:none;color:var(--accent-3);padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.status{font-weight:600;margin:0}
+.status.ok{color:var(--ok-2)}
+.status.warn{color:var(--warn)}
+pre.brief{white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:var(--fg-2);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:340px;overflow:auto;margin:0}
+.done{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(46,154,166,.18);color:var(--ok-2);font:700 20px var(--font)}
+
+.admin-list{display:grid;gap:10px;margin-top:20px}
+.sub-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px}
+.sub-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.sub-top b{font-size:17px;font-weight:600}
+.sub-meta{font:500 12px var(--mono);color:var(--fg-3)}
+.pill{font:500 12px var(--mono);padding:3px 9px;border-radius:999px;background:rgba(46,154,166,.18);color:var(--ok-2)}
+.pill-warn{background:rgba(253,75,3,.14);color:var(--accent-3)}
+.ex b{font-weight:600;color:var(--fg)}
+.ladder{display:grid;gap:8px}
+.lrow{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}
+.lrow .k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line-3);font:500 12px var(--mono);color:var(--fg-2)}
+.lrow.on .k{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.lrow input[type=text]{padding:12px 14px;font-size:16px;border-radius:12px}
+.exl{background:var(--surface);border:1px solid rgba(255,138,76,.3);border-radius:16px;padding:12px 16px;background-image:radial-gradient(ellipse at 15% 0%,rgba(253,75,3,.14),transparent 60%)}
+.exl summary{cursor:pointer;font:600 15px var(--font);color:var(--accent-3)}
+.exl ol{margin:10px 0 2px;padding-left:22px;display:grid;gap:3px;font-size:14.5px;color:var(--fg-2)}
+.exl ol li:first-child{color:var(--fg)}
+.exl ol li:last-child{color:var(--accent-3);font-weight:600}
+.empty{color:var(--fg-2);background:var(--surface);border:1px dashed var(--line-3);border-radius:18px;padding:22px 18px;margin:0}
+@media (max-width:480px){.wrap{padding-block:28px 64px}.sub{font-size:15.5px}.nav .btn-primary{flex:1}}
+@media (prefers-reduced-motion: reduce){.glow,.screen{animation:none}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="bar">
+  <div class="bar-in">
+    <div class="logo"><span class="logo-mark" aria-hidden="true"></span><span>Ta cible</span></div>
+    <span class="count" id="count"></span>
+    <button class="adminbtn" id="adminBtn" type="button" hidden>Réponses reçues</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="fill"></i></div>
+</div>
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Les questions, par bloc ---------- */
+const STEPS = [
+ { title:"Ta cible", lead:"Le e-commerçant que tu veux voir s'arrêter sur la pub, regarder la VSL, puis acheter.", qs:[
+  {id:"nom", t:"text", req:1, l:"Ton prénom ?", ph:"Michael"},
+  {id:"niche", t:"many", req:1, l:"Ils vendent surtout :", o:["Mode et accessoires","Beauté et cosmétique","Maison et déco","Sport et bien-être","Food et boissons","Animaux","Tech et gadgets"], other:1},
+  {id:"ca", t:"one", req:1, l:"Ils font aujourd'hui :", o:["Moins de 5 K€ par mois","5 à 10 K€ par mois","10 à 30 K€ par mois","30 à 100 K€ par mois","Plus de 100 K€ par mois"]},
+  {id:"modele", t:"many", l:"Leur modèle :", o:["Leur propre marque","Dropshipping","Revente de marques existantes","Fabrication maison ou artisanale"], other:1},
+  {id:"equipe", t:"one", l:"Qui fait tourner la boutique ?", o:["Il est seul","À deux, souvent en couple","3 à 5 personnes","Plus de 5 personnes"]},
+  {id:"portrait", t:"text", req:1, l:"Ton client type, en une ligne.", ph:"Sarah, 34 ans, bijoux sur Shopify, 15 K€ par mois, tout fait seule depuis son salon."}
+ ]},
+ { title:"Sa routine", lead:"Une journée de sa vie. C'est là qu'on trouve les scènes des pubs.", qs:[
+  {id:"canaux", t:"many", req:1, l:"Ses ventes viennent surtout de :", o:["Pubs Meta (Facebook, Instagram)","Pubs TikTok","Google Shopping et Google Ads","Instagram ou TikTok sans pub","Influenceurs et créateurs UGC","Emails et SMS","Amazon, Etsy ou autre marketplace","Bouche-à-oreille"], other:1},
+  {id:"temps", t:"many", req:1, l:"Ce qui lui mange le plus de temps :", o:["Créer les pubs et les visuels","Régler les campagnes","Service client et retours","Préparer et envoyer les colis","Fournisseurs et stocks","Poster sur les réseaux","Regarder ses chiffres sans savoir quoi en faire"], other:1},
+  {id:"journee", t:"long", req:1, l:"Sa journée type, du réveil au coucher.", h:"Des gestes concrets : la première appli qu'il ouvre, quand il regarde ses ventes, ce qu'il fait le soir. Plus c'est précis, plus la pub sonne vrai.", ph:"Ouvre Shopify au lit pour voir les ventes de la nuit. Café, réponses aux messages clients. Midi : colis à la poste. Le soir, 1 h dans le gestionnaire de pubs à couper et relancer des pubs au feeling..."}
+ ]},
+ { title:"Ses douleurs", lead:"On creuse. Ce qu'il dit en premier n'est jamais ce qui le fait acheter.", qs:[
+  {id:"douleur", t:"ladder", req:1, l:"Son problème, couche par couche.", h:"Écris ce qu'il dit en premier. Puis, à chaque ligne, demande-toi : et derrière ça, qu'est-ce que ça lui coûte vraiment ? Va le plus loin possible.", ex:"douleur", ph:["Ses pubs ne sont plus rentables","Il ne se verse toujours pas de salaire"]},
+  {id:"phrase", t:"text", req:1, l:"La phrase exacte qu'il dit quand il parle de sa boutique.", ph:"« Je fais du chiffre, mais à la fin du mois il ne me reste rien. »", h:"Mot pour mot. C'est souvent la première phrase d'une pub."},
+  {id:"chiffre", t:"text", l:"Un chiffre qui lui fait mal.", ph:"« 4 270 € de pub ce mois-ci pour 380 € de marge. »", h:"Le vrai chiffre, jamais arrondi."},
+  {id:"peur", t:"one", req:1, l:"Sa plus grande peur :", o:["Perdre l'argent mis dans le stock","Devoir arrêter et redevenir salarié","Que la boutique plafonne pour toujours","Se faire dépasser par un concurrent","Se faire bloquer son compte pub"], other:1},
+  {id:"secret", t:"text", l:"Ce qu'il n'avoue à personne.", ph:"Qu'avec les heures qu'il y met, il gagne moins qu'au SMIC."}
+ ]},
+ { title:"Ce qu'il a essayé", lead:"Chaque échec passé, c'est une objection à désamorcer dans la VSL.", qs:[
+  {id:"essaye", t:"many", req:1, l:"Ce qu'il a déjà essayé pour grandir :", o:["Une agence","Un freelance pour les pubs","Une formation e-commerce","Des applis Shopify","Des créateurs UGC","Tout seul avec des tutos YouTube","Rien encore"], other:1},
+  {id:"echec", t:"text", req:1, l:"Pourquoi ça n'a pas marché, selon lui ?", ph:"« L'agence prenait 1 500 € par mois et ne connaissait rien à mon produit. »"}
+ ]},
+ { title:"Ses croyances", lead:"Ce qu'il tient pour vrai. Chaque croyance retournée, c'est une pub.", qs:[
+  {id:"croyances", t:"many", req:1, l:"Ce qu'il croit sur la croissance de sa boutique :", o:["La pub Meta, c'est devenu trop cher","Il lui faut un meilleur produit, pas plus de pub","Il faut un gros budget pour grandir","Les agences sont toutes des arnaques","Il faut être partout : TikTok, Google, Amazon","Tout se joue sur le produit gagnant","Personne ne connaît son produit mieux que lui","Ça marche pour les autres, pas pour lui"], other:1},
+  {id:"coupable", t:"one", l:"Pour lui, le coupable de son problème, c'est :", o:["L'algorithme et les mises à jour","Les gros concurrents et le made in China","Ses pubs et ses visuels","Son prestataire","Le manque de temps","Lui-même"], other:1},
+  {id:"objections", t:"many", req:1, l:"Ce qui lui ferait dire non à une offre pour faire grandir sa boutique :", o:["Le prix","Il s'est déjà fait avoir par une agence","Pas le temps","Peur de perdre la main sur sa marque","Il pense pouvoir le faire seul","Pas sûr que ça marche dans sa niche","Il veut un résultat garanti"], other:1}
+ ]},
+ { title:"Ses désirs", lead:"Pareil, couche par couche. Le chiffre n'est que la première.", qs:[
+  {id:"desir", t:"ladder", req:1, l:"Ce qu'il veut, couche par couche.", h:"Écris ce qu'il dit vouloir. Puis, à chaque ligne : et ça, pourquoi il le veut vraiment ? Va jusqu'à ce qu'il ressent.", ex:"desir", ph:["Passer à 50 K€ par mois","Se verser enfin un vrai salaire"]},
+  {id:"declencheur", t:"text", req:1, l:"Ce qui le ferait acheter demain.", ph:"Voir un e-commerçant de sa taille, dans sa niche, passer de 15 à 40 K€ en trois mois."},
+  {id:"montrer", t:"text", l:"Ce qu'il veut prouver aux autres.", ph:"À ses parents, que lâcher son CDI n'était pas un caprice."},
+  {id:"mots", t:"text", l:"Les mots qu'il utilise tout le temps.", ph:"ROAS, produit gagnant, scaler, la créa qui tourne, cramer du budget...", h:"Son vocabulaire à lui. On le reprend dans les pubs pour qu'il se reconnaisse."}
+ ]}
+];
+const LADDER_EX = {
+ douleur:["Ses pubs ne sont plus rentables","Il dépense 3 000 € pour en faire 4 000","Il ne sait plus quelle pub couper","Il passe ses soirées dans le gestionnaire de pubs","Il ne se verse toujours pas de salaire","Sa compagne lui demande quand ça va payer","Il voit un concurrent exploser avec un produit moins bon","Il se demande s'il n'est pas passé à côté","Il a honte de dire combien il gagne vraiment","Il a peur de devoir retourner en CDI"],
+ desir:["Passer à 50 K€ par mois","Que ses pubs soient rentables sans y passer ses soirées","Savoir enfin quelle pub couper et laquelle pousser","Se verser un vrai salaire","Embaucher quelqu'un pour les colis et le SAV","Partir une semaine sans ouvrir Shopify","Que sa famille voie que ce n'était pas un caprice","Être respecté par les autres e-commerçants","Avoir construit une vraie marque","Ne plus jamais dépendre d'un patron"]
+};
+const ALLQ = [];
+STEPS.forEach((s,si)=>s.qs.forEach((q,qi)=>ALLQ.push(Object.assign({step:si, pos:qi},q))));
+const N = ALLQ.length;
+const REQ = ALLQ.filter(q=>q.req);
+const SECS = {long:35, text:12, num:8, one:4, many:8, ladder:55};
+const KEYS = "ABCDEFGHIJ";
+
+/* ---------- État ---------- */
+const KEY = "quiz-ecom-michael-v1";
+let state = {i:-1, a:{}};
+let sendState = {status:""};
+let adminOpen = false, adminDocs = null, adminErr = "";
+let advanceT = null;
+
+function loadLocal(){ try{ const raw = localStorage.getItem(KEY); if(raw){ const s = JSON.parse(raw); if(s && s.a && typeof s.a==="object") state = {i: Number.isInteger(s.i)?s.i:-1, a:s.a}; } }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+let saveT=null; function saveSoon(){ clearTimeout(saveT); saveT=setTimeout(saveLocal,400); }
+
+function filled(q){ const v = state.a[q.id]; if(q.t==="ladder") return Array.isArray(v) && v.filter(x=>String(x||"").trim()).length>=2; if(Array.isArray(v)) return v.some(x=>x!=="Autre") || !!(state.a[q.id+"_autre"]||"").trim(); if(typeof v==="number") return true; if(typeof v==="string"){ if(v==="Autre") return !!(state.a[q.id+"_autre"]||"").trim(); return v.trim().length>0; } return false; }
+function pctReq(){ return Math.round(100*REQ.filter(filled).length/REQ.length); }
+function minutesLeft(from){ const s = REQ.filter(q=>!filled(q) && ALLQ.indexOf(q)>=from).reduce((t,q)=>t+(SECS[q.t]||10),0); return Math.ceil(s/60); }
+function missing(){ return REQ.filter(q=>!filled(q)); }
+
+/* ---------- Envoi vers l'équipe (n8n, table quiz_avatar_reponses) ---------- */
+const HOOK = "https://n8n.srv1509547.hstgr.cloud/webhook/";
+function getSid(){ try{ let v = localStorage.getItem("quiz-ecom-sid"); if(!v){ v = Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10); localStorage.setItem("quiz-ecom-sid", v); } return v; }catch(e){ return "nostore-"+Math.random().toString(36).slice(2,10); } }
+const SID = getSid();
+let lastSent = "", pushing = null;
+async function push(){
+  while(pushing){ try{ await pushing; }catch(e){} }
+  const nom = fmt(byId("nom"));
+  if(!nom) return true;
+  const sig = JSON.stringify(state.a);
+  if(sig===lastSent) return true;
+  const body = JSON.stringify({sid:SID, nom, metier:"E-com Michael · "+fmt(byId("niche")), complet:pctReq(), reponses:state.a, brief:buildBrief()});
+  pushing = (async()=>{
+    try{
+      const r = await fetch(HOOK+"quiz-avatar",{method:"POST", headers:{"Content-Type":"text/plain"}, body, keepalive: body.length<60000});
+      if(!r.ok) throw new Error("http "+r.status);
+      lastSent = sig; return true;
+    }catch(e){ return false; }
+  })();
+  const ok = await pushing; pushing = null; return ok;
+}
+
+/* ---------- DOM ---------- */
+function el(tag, attrs, ...kids){ const n=document.createElement(tag); if(attrs) for(const k in attrs){ const v=attrs[k]; if(v==null||v===false) continue; if(k==="class") n.className=v; else if(k.startsWith("on")) n.addEventListener(k.slice(2),v); else n.setAttribute(k, v===true?"":v); } for(const c of kids){ if(c==null) continue; n.append(c.nodeType?c:document.createTextNode(c)); } return n; }
+const app = document.getElementById("app");
+
+function updateBar(){
+  const i = state.i;
+  const p = adminOpen ? 0 : i<0 ? 0 : i>=N ? 100 : Math.round(100*i/N);
+  document.getElementById("fill").style.width = p+"%";
+  document.getElementById("count").textContent = adminOpen ? "" : (i>=0 && i<N) ? (i+1)+" / "+N : i>=N ? "Terminé" : "";
+}
+
+function go(i, flag){
+  clearTimeout(advanceT);
+  const prev = state.i, prevStep = (prev>=0 && prev<N) ? ALLQ[prev].step : -1, nextStep = (i>=0 && i<N) ? ALLQ[i].step : -1;
+  if(prevStep>=0 && prevStep!==nextStep && i<N) push();
+  state.i = Math.max(-1, Math.min(N, i)); saveLocal(); render(); window.scrollTo(0,0);
+  const f = app.querySelector("textarea, input[type=text], input[type=number]");
+  if(f && !flag && window.matchMedia("(min-width: 700px)").matches) f.focus({preventScroll:true});
+}
+function next(){ go(state.i+1); }
+
+/* ---------- Une question ---------- */
+function renderQuestion(){
+  const q = ALLQ[state.i], s = STEPS[q.step];
+  const scr = el("section",{class:"screen", "aria-labelledby":"qt"});
+  const top = el("div",{class:"qtop"}, el("span",{class:"eyebrow"}, s.title+" · "+(q.pos+1)+" sur "+s.qs.length));
+  if(q.req) top.append(el("span",{class:"need"},"Indispensable"));
+  scr.append(top);
+  if(q.pos===0) scr.append(el("p",{class:"lead"}, s.lead));
+  scr.append(el("h2",{id:"qt"}, q.l));
+  if(q.h) scr.append(el("p",{class:"hint"}, q.h));
+
+  const field = el("div",{class:"field"});
+  if(q.t==="text"||q.t==="num"){
+    const inp = el("input",{type:q.t==="num"?"number":"text", id:"in-"+q.id, placeholder:q.ph||"", inputmode:q.t==="num"?"numeric":null, min:q.t==="num"?"0":null, "aria-labelledby":"qt", enterkeyhint:"next"});
+    const v = state.a[q.id]; inp.value = v==null?"":String(v);
+    inp.addEventListener("input",()=>{ if(q.t==="num"){ const n = inp.value===""?"":Number(inp.value); state.a[q.id] = (n===""||isNaN(n))?"":n; } else state.a[q.id]=inp.value; saveSoon(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); next(); } });
+    field.append(inp);
+  } else if(q.t==="ladder"){
+    const exL = LADDER_EX[q.ex]||[];
+    const det = el("details",{class:"exl", open: q.ex==="douleur" ? true : null},
+      el("summary",null, q.ex==="douleur" ? "Exemple : « Ses pubs ne sont plus rentables », de la couche 1 à la couche 10" : "Exemple : « Passer à 50 K€ par mois », de la couche 1 à la couche 10"),
+      el("ol",null, ...exL.map(x=>el("li",null,x))));
+    field.append(det);
+    let vals = Array.isArray(state.a[q.id]) ? state.a[q.id].slice() : [];
+    let shown = Math.min(10, Math.max(5, vals.filter(x=>String(x||"").trim()).length+1));
+    const box = el("div",{class:"ladder", role:"group", "aria-labelledby":"qt", style:"margin-top:12px"});
+    const addBtn = el("button",{class:"btn btn-ghost", type:"button", style:"justify-self:start;padding:10px 18px"},"Ajouter une couche");
+    const draw = (focusIdx)=>{
+      box.textContent="";
+      for(let k=0;k<shown;k++){
+        const inp = el("input",{type:"text", id:"in-"+q.id+"-"+k, placeholder: k<(q.ph||[]).length ? q.ph[k] : (k===0 ? "Ce qu'il dit en premier" : "Et derrière ça ?"), "aria-label":"Couche "+(k+1), enterkeyhint:"next"});
+        inp.value = vals[k]||"";
+        const row = el("div",{class:"lrow"+(inp.value.trim()?" on":"")}, el("span",{class:"k","aria-hidden":"true"}, String(k+1)), inp);
+        inp.addEventListener("input",()=>{ vals[k]=inp.value; row.className="lrow"+(inp.value.trim()?" on":""); state.a[q.id]=vals.slice(0,10); saveSoon(); });
+        inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(k<shown-1){ const n=document.getElementById("in-"+q.id+"-"+(k+1)); if(n) n.focus(); } else if(shown<10){ shown++; draw(k+1); } else next(); } });
+        box.append(row);
+      }
+      addBtn.hidden = shown>=10;
+      if(focusIdx!=null){ const f=document.getElementById("in-"+q.id+"-"+focusIdx); if(f) f.focus(); }
+    };
+    addBtn.addEventListener("click",()=>{ if(shown<10){ shown++; draw(shown-1); } });
+    draw();
+    field.append(box, el("div",{style:"margin-top:10px;display:grid"}, addBtn));
+  } else if(q.t==="long"){
+    const ta = el("textarea",{id:"in-"+q.id, class:q.big?"big":null, placeholder:q.ph||"", "aria-labelledby":"qt"});
+    ta.value = state.a[q.id]||"";
+    ta.addEventListener("input",()=>{ state.a[q.id]=ta.value; saveSoon(); });
+    ta.addEventListener("keydown",e=>{ if(e.key==="Enter" && (e.metaKey||e.ctrlKey)){ e.preventDefault(); next(); } });
+    field.append(ta);
+  } else {
+    const multi = q.t==="many";
+    const opts = q.o.slice(); if(q.other) opts.push("Autre");
+    const box = el("div",{class:"opts", role: multi?"group":"radiogroup", "aria-labelledby":"qt"});
+    let otherInp = null;
+    const sel = ()=> multi ? (Array.isArray(state.a[q.id])?state.a[q.id]:[]) : state.a[q.id];
+    const sync = ()=>{ box.querySelectorAll(".opt").forEach(b=>{ const o=b.dataset.v; const on = multi ? sel().includes(o) : sel()===o; b.setAttribute("aria-pressed", on?"true":"false"); }); if(otherInp){ otherInp.hidden = !(multi ? sel().includes("Autre") : sel()==="Autre"); } };
+    const pick = (o)=>{
+      clearTimeout(advanceT);
+      if(multi){ const cur = sel().slice(); const k = cur.indexOf(o); if(k>=0) cur.splice(k,1); else cur.push(o); state.a[q.id]=cur; }
+      else state.a[q.id] = state.a[q.id]===o ? "" : o;
+      sync(); saveSoon();
+      if(o==="Autre" && otherInp && !otherInp.hidden){ otherInp.focus(); return; }
+      if(!multi && state.a[q.id]===o) advanceT = setTimeout(next, 320);
+    };
+    opts.forEach((o,k)=>{
+      const b = el("button",{type:"button", class:"opt", "data-v":o}, el("span",{class:"k","aria-hidden":"true"}, KEYS[k]), el("span",null,o));
+      b.addEventListener("click",()=>pick(o));
+      box.append(b);
+    });
+    field.append(box);
+    if(multi) field.append(el("p",{class:"multi-note"},"Plusieurs réponses possibles."));
+    if(q.other){
+      otherInp = el("input",{type:"text", class:"other", id:"in-"+q.id+"_autre", placeholder:"Précise", "aria-label":"Autre, précise"});
+      otherInp.value = state.a[q.id+"_autre"]||"";
+      otherInp.addEventListener("input",()=>{ state.a[q.id+"_autre"]=otherInp.value; saveSoon(); });
+      otherInp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); next(); } });
+      field.append(otherInp);
+    }
+    sync();
+    scr._keys = (e)=>{ if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return; const k = KEYS.indexOf(e.key.toUpperCase()); if(k>=0 && k<opts.length){ e.preventDefault(); pick(opts[k]); } else if(e.key==="Enter" && !(e.target && e.target.tagName==="BUTTON")){ e.preventDefault(); next(); } };
+  }
+  scr.append(field);
+
+  const left = minutesLeft(state.i+1);
+  const isLast = state.i===N-1;
+  const nav = el("div",{class:"nav"},
+    el("button",{class:"btn btn-ghost", type:"button", onclick:()=>go(state.i-1)},"Retour"),
+    el("span",{class:"sp"}),
+    (!q.req && !filled(q)) ? el("button",{class:"btn btn-text", type:"button", onclick:next},"Passer") : null,
+    el("button",{class:"btn btn-primary", type:"button", onclick:next}, isLast ? "Terminer" : "Continuer")
+  );
+  scr.append(nav);
+  if(state.i>0) scr.append(el("p",{class:"time"}, left>0 ? "Encore environ "+left+" min pour l'indispensable" : "L'indispensable est fait, le reste enrichit."));
+  app.append(scr);
+}
+
+/* ---------- Accueil ---------- */
+function renderIntro(){
+  const started = Object.keys(state.a).length>0;
+  app.append(el("section",{class:"intro screen"},
+    el("span",{class:"eyebrow"},"Ta cible · 6 minutes"),
+    el("h1",null,"Ton e-commerçant idéal, ", el("span",{class:"grad"},"couche par couche")),
+    el("p",{class:"sub"},"Sa routine, ses douleurs, ses croyances, ses désirs. Avec tes réponses, on écrit la VSL et les pubs qui touchent ce qu'il ressent vraiment, pas seulement ce qu'il dit."),
+    el("div",{class:"nav", style:"justify-content:center;margin-top:8px"},
+      el("button",{class:"btn btn-primary", type:"button", onclick:()=>go(started ? Math.max(0, Math.min(state.i, N)) : 0)}, started ? "Reprendre" : "C'est parti")
+    ),
+    el("span",{class:"meta"}, "Enregistré au fur et à mesure"),
+    el("div",{class:"rules"},
+      el("div",{class:"ex"}, el("b",null,"Le principe : on creuse."), el("s",null,"« Il veut plus de ventes. »"), el("span",null,"« Il veut partir une semaine sans ouvrir\u00a0Shopify.\u00a0»"), el("span",{style:"color:var(--fg-3);font-size:14px"},"La première réponse est rarement la vraie. La dernière fait vendre."))
+    )
+  ));
+}
+
+/* ---------- Brief et envoi ---------- */
+function fmt(q){
+  const v = state.a[q.id];
+  if(q.t==="ladder"){ const L = Array.isArray(v) ? v.map(x=>String(x||"").trim()).filter(Boolean) : []; return L.length ? L.map((x,k)=>"Couche "+(k+1)+" : "+x).join("\n") : ""; }
+  let parts = Array.isArray(v) ? v.filter(x=>x!=="Autre") : (v==null||v==="Autre" ? [] : [String(v).trim()]);
+  const hasOther = Array.isArray(v) ? v.includes("Autre") : v==="Autre";
+  const other = (state.a[q.id+"_autre"]||"").trim();
+  if(hasOther && other) parts.push(other);
+  return parts.filter(Boolean).join(", ");
+}
+const byId = id => ALLQ.find(q=>q.id===id);
+function buildBrief(){
+  const nom = fmt(byId("nom")) || "Sans nom";
+  const L = ["# ICP e-commerce (Michael) : "+nom, "Rempli le "+new Date().toLocaleDateString("fr-FR")+" · "+pctReq()+" % des réponses indispensables", ""];
+  STEPS.forEach((s,si)=>{
+    L.push("## "+(si+1)+". "+s.title, "");
+    s.qs.forEach(q=>{ const v = fmt(q); if(!v && !q.req) return; L.push("**"+q.l+"**"+(q.req?" (indispensable)":""), v || "[À COMPLÉTER]", ""); });
+  });
+  return L.join("\n");
+}
+function fileName(){ const n = (fmt(byId("nom"))||"client").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"client"; return "icp-ecommerce-"+n+".md"; }
+function selectPre(pre){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+async function send(){
+  sendState = {status:"sending"}; renderStatus();
+  let ok = await push();
+  if(!ok){ await new Promise(r=>setTimeout(r,1200)); ok = await push(); }
+  sendState = {status: ok ? "sent" : "fail"}; renderStatus();
+}
+function renderStatus(){
+  const box = document.getElementById("sendStatus"); if(!box) return;
+  box.textContent = "";
+  if(sendState.status==="sending") box.append(el("p",{class:"status"},"Envoi en cours..."));
+  else if(sendState.status==="sent") box.append(el("p",{class:"status ok"},"C'est arrivé chez Baptiste. Si tu modifies une réponse, elle se met à jour toute seule."));
+  else if(sendState.status==="fail"){
+    const retry = el("button",{class:"btn btn-primary", type:"button"},"Réessayer l'envoi");
+    retry.addEventListener("click",send);
+    box.append(el("p",{class:"status warn"},"L'envoi n'est pas passé (connexion ?). Réessaie, ou copie tes réponses et envoie-les à Baptiste."), el("div",{class:"row"}, retry));
+  }
+}
+
+function renderEnd(){
+  const miss = missing();
+  const scr = el("section",{class:"screen"});
+  scr.append(
+    miss.length ? el("span",{class:"eyebrow"},"Presque fini") : el("span",{class:"done","aria-hidden":"true"},"✓"),
+    el("h2",null, miss.length ? "Il manque "+miss.length+" réponse"+(miss.length>1?"s":"")+" indispensable"+(miss.length>1?"s":"") : "Merci, tout est là"),
+    el("p",{class:"sub"}, miss.length ? "Ce que tu as rempli est déjà envoyé. Complète le reste quand tu veux : chaque trou, c'est une pub moins précise." : "Avec ça, on écrit la VSL et les pubs sur ses vraies douleurs, ses croyances et ses désirs.")
+  );
+  if(miss.length){
+    const ul = el("ul",{class:"misslist"});
+    miss.forEach(q=> ul.append(el("li",null, el("button",{type:"button", onclick:()=>go(ALLQ.indexOf(q))}, q.l))));
+    scr.append(el("div",{class:"panel"}, el("h3",null,"À compléter"), ul));
+  }
+  const brief = buildBrief();
+  const pre = el("pre",{class:"brief", id:"briefPre"}, brief);
+  const note = el("p",{class:"hint","aria-live":"polite"});
+  const copyBtn = el("button",{class:"btn btn-ghost", type:"button"},"Copier mes réponses");
+  copyBtn.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(brief); copyBtn.textContent="Copié"; }catch(e){ selectPre(pre); copyBtn.textContent="Texte sélectionné : copie-le"; } setTimeout(()=>copyBtn.textContent="Copier mes réponses",2200); });
+  const dlBtn = el("button",{class:"btn btn-ghost", type:"button"},"Télécharger le fichier");
+  dlBtn.addEventListener("click",()=>downloadText(fileName(), buildBrief()));
+  scr.append(el("div",{class:"panel"}, el("div",{id:"sendStatus","aria-live":"polite"})));
+  scr.append(el("div",{class:"panel"}, el("h3",null,"Tes réponses"), el("div",{class:"row"}, copyBtn, dlBtn), pre, note));
+  scr.append(el("div",{class:"nav"}, el("button",{class:"btn btn-ghost", type:"button", onclick:()=>go(N-1)},"Retour")));
+  app.append(scr);
+  renderStatus();
+  if(sendState.status!=="sending") send();
+}
+function downloadText(name, text){ const u = URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"})); const a = el("a",{href:u, download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 2000); }
+
+/* ---------- Vue équipe ---------- */
+function fmtDate(iso){ try{ const d=new Date(iso); return d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+let adminCode = ""; try{ adminCode = localStorage.getItem("quiz-avatar-code")||""; }catch(e){}
+async function loadAdmin(){
+  adminDocs = null; adminErr = ""; render();
+  const timer = setTimeout(()=>{ if(adminDocs===null){ adminErr="Pas de réponse du serveur. Réessaie dans un instant."; render(); } },10000);
+  try{
+    const r = await fetch(HOOK+"quiz-avatar-reponses",{method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({code:adminCode})});
+    const j = await r.json(); clearTimeout(timer);
+    if(!j || !j.ok){ adminCode=""; try{ localStorage.removeItem("quiz-avatar-code"); }catch(e){} adminErr="Code incorrect."; adminDocs=null; }
+    else { try{ localStorage.setItem("quiz-avatar-code", adminCode); }catch(e){} adminDocs = Array.isArray(j.rows) ? j.rows : []; adminErr=""; }
+  }catch(e){ clearTimeout(timer); adminErr="Lecture impossible. Réessaie dans un instant."; }
+  if(adminOpen) render();
+}
+function toggleAdmin(){
+  adminOpen = !adminOpen; render(); window.scrollTo(0,0);
+  if(adminOpen && adminCode) loadAdmin();
+}
+function renderAdmin(){
+  const scr = el("section",{class:"screen"},
+    el("span",{class:"eyebrow"},"Vue équipe"),
+    el("h2",null,"Réponses reçues"),
+    el("p",{class:"sub"},"Chaque client apparaît dès sa première série de réponses, puis se met à jour jusqu'à la fin du quiz.")
+  );
+  if(!adminCode){
+    const inp = el("input",{type:"text", placeholder:"Code équipe", "aria-label":"Code équipe", autocomplete:"off", autocapitalize:"characters"});
+    const ok = el("button",{class:"btn btn-primary", type:"button"},"Voir les réponses");
+    const goCode = ()=>{ adminCode = inp.value.trim().toUpperCase(); if(adminCode) loadAdmin(); };
+    ok.addEventListener("click",goCode); inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); goCode(); } });
+    scr.append(el("div",{class:"panel"}, adminErr ? el("p",{class:"status warn"},adminErr) : null, inp, el("div",{class:"row"}, ok)));
+    scr.append(el("div",{class:"nav"}, el("button",{class:"btn btn-ghost", type:"button", onclick:toggleAdmin},"Revenir au quiz")));
+    app.append(scr); return;
+  }
+  const list = el("div",{class:"admin-list"});
+  if(adminErr) list.append(el("p",{class:"empty"},adminErr));
+  else if(adminDocs===null) list.append(el("p",{class:"empty"},"Chargement des réponses..."));
+  else if(!adminDocs.length) list.append(el("p",{class:"empty"},"Aucune réponse pour l'instant. Dès qu'un client a fini le premier bloc, il apparaît ici."));
+  else adminDocs.forEach(d=>{
+    const brief = typeof d.brief==="string" ? d.brief : "";
+    const pre = el("pre",{class:"brief"}, brief); pre.hidden = true;
+    const show = el("button",{class:"btn btn-ghost", type:"button"},"Voir les réponses");
+    show.addEventListener("click",()=>{ pre.hidden=!pre.hidden; show.textContent = pre.hidden?"Voir les réponses":"Masquer"; });
+    const cp = el("button",{class:"btn btn-ghost", type:"button"},"Copier");
+    cp.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(brief); cp.textContent="Copié"; }catch(e){ pre.hidden=false; selectPre(pre); cp.textContent="Sélectionné"; } setTimeout(()=>cp.textContent="Copier",1800); });
+    const nom = String(d.nom||"Sans nom");
+    const dl = el("button",{class:"btn btn-ghost", type:"button"},"Télécharger");
+    dl.addEventListener("click",()=>downloadText("profiling-avatar-"+(nom.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"client")+".md", brief));
+    const c = Math.max(0, Math.min(100, Number(d.complet)||0));
+    list.append(el("div",{class:"sub-card"},
+      el("div",{class:"sub-top"}, el("b",null,nom), el("span",{class: c>=100 ? "pill" : "pill pill-warn"}, c+" % de l'indispensable")),
+      el("span",{class:"sub-meta"}, [String(d.metier||""), d.envoye_le ? "Mis à jour le "+fmtDate(String(d.envoye_le)) : ""].filter(Boolean).join(" · ")),
+      el("div",{class:"row"}, show, cp, dl), pre
+    ));
+  });
+  scr.append(list, el("div",{class:"nav"},
+    el("button",{class:"btn btn-ghost", type:"button", onclick:toggleAdmin},"Revenir au quiz"),
+    el("span",{class:"sp"}),
+    el("button",{class:"btn btn-ghost", type:"button", onclick:loadAdmin},"Actualiser")));
+  app.append(scr);
+}
+
+let keyHandler = null;
+function render(){
+  app.textContent = "";
+  if(adminOpen) renderAdmin();
+  else if(state.i<0) renderIntro();
+  else if(state.i>=N) renderEnd();
+  else renderQuestion();
+  const scr = app.querySelector(".screen"); keyHandler = scr && scr._keys ? scr._keys : null;
+  document.getElementById("adminBtn").textContent = adminOpen ? "Quiz" : "Réponses reçues";
+  updateBar();
+}
+document.addEventListener("keydown", e=>{ if(keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
+document.getElementById("adminBtn").addEventListener("click", toggleAdmin);
+
+loadLocal();
+document.getElementById("adminBtn").hidden = !/equipe/.test(location.hash);
+window.addEventListener("hashchange",()=>{ document.getElementById("adminBtn").hidden = !/equipe/.test(location.hash); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ saveLocal(); push(); } });
+render();
+})();
+</script>
+</body>
+</html>
